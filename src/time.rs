@@ -1225,7 +1225,7 @@ mod property_tests {
             return;
         };
 
-        let dt = timestamp.to_zoned(jiff::tz::TimeZone::UTC);
+        let dt = timestamp.to_zoned_datetime(jiff::tz::TimeZone::UTC);
 
         assert_eq!(zip_datetime.year(), dt.year() as u16, "year");
         assert_eq!(zip_datetime.month(), dt.month() as u8, "month");
@@ -1262,7 +1262,7 @@ mod property_tests {
             return;
         };
 
-        let dt = jiff_timestamp.to_zoned(jiff::tz::TimeZone::UTC);
+        let dt = jiff_timestamp.to_zoned_datetime(jiff::tz::TimeZone::UTC);
 
         assert_eq!(zip_datetime.year(), dt.year() as u16, "year");
         assert_eq!(zip_datetime.month(), dt.month() as u8, "month");
