@@ -27,15 +27,17 @@ mod utf8_tests;
 mod zip64_tests;
 
 macro_rules! zip_test_case {
-    ($name:expr, $case:expr) => {
-        paste::paste! {
+    ($name:ident, $case:expr) => {
+        mod $name {
+            use super::*;
+
             #[test]
-            fn [<test_ $name _reader >]() {
+            fn reader() {
                 run_zip_test_case_reader(&$case);
             }
 
             #[test]
-            fn [<test_ $name _slice >]() {
+            fn slice() {
                 run_zip_test_case_slice(&$case);
             }
         }
@@ -67,7 +69,7 @@ enum ExpectedContent {
 }
 
 zip_test_case!(
-    "test",
+    test,
     ZipTestCase {
         name: "test.zip",
         comment: Some(b"This is a zipfile comment."),
@@ -96,7 +98,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "readme_notzip",
+    readme_notzip,
     ZipTestCase {
         name: "readme.notzip",
         expected_error_kind: Some(ErrorKind::MissingEndOfCentralDirectory),
@@ -105,7 +107,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "zip64_prelude",
+    zip64_prelude,
     ZipTestCase {
         // A python zipapp with zip64 end records and a shebang prepended
         // after the archive was written, so its offsets omit the shebang
@@ -126,7 +128,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "test_trailing_junk",
+    test_trailing_junk,
     ZipTestCase {
         name: "test-trailing-junk.zip",
         comment: Some(b"This is a zipfile comment."),
@@ -155,7 +157,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "test_prefix",
+    test_prefix,
     ZipTestCase {
         name: "test-prefix.zip",
         comment: Some(b"This is a zipfile comment."),
@@ -184,7 +186,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "symlink",
+    symlink,
     ZipTestCase {
         name: "symlink.zip",
         files: vec![ZipTestFileEntry {
@@ -201,7 +203,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "readme",
+    readme,
     ZipTestCase {
         name: "readme.zip",
         ..Default::default()
@@ -209,7 +211,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "winxp",
+    winxp,
     ZipTestCase {
         // Created in the Windows XP file manager
         name: "winxp.zip",
@@ -256,7 +258,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "unix",
+    unix,
     ZipTestCase {
         // created by Zip 3.0 under Linux
         name: "unix.zip",
@@ -303,7 +305,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "go_with_datadesc_sig",
+    go_with_datadesc_sig,
     ZipTestCase {
         // created by Go, after we wrote the "optional" data
         // descriptor signatures (which are required by macOS)
@@ -333,7 +335,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "crc32_not_streamed",
+    crc32_not_streamed,
     ZipTestCase {
         name: "crc32-not-streamed.zip",
         files: vec![
@@ -361,7 +363,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "zip64_2",
+    zip64_2,
     ZipTestCase {
         name: "zip64-2.zip",
         files: vec![ZipTestFileEntry {
@@ -380,7 +382,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "time_7zip",
+    time_7zip,
     ZipTestCase {
         name: "time-7zip.zip",
         files: vec![ZipTestFileEntry {
@@ -397,7 +399,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "time_infozip",
+    time_infozip,
     ZipTestCase {
         name: "time-infozip.zip",
         files: vec![ZipTestFileEntry {
@@ -414,7 +416,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "time_osx",
+    time_osx,
     ZipTestCase {
         name: "time-osx.zip",
         files: vec![ZipTestFileEntry {
@@ -431,7 +433,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "time_win7",
+    time_win7,
     ZipTestCase {
         name: "time-win7.zip",
         files: vec![ZipTestFileEntry {
@@ -448,7 +450,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "time_winrar",
+    time_winrar,
     ZipTestCase {
         name: "time-winrar.zip",
         files: vec![ZipTestFileEntry {
@@ -465,7 +467,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "time_winzip",
+    time_winzip,
     ZipTestCase {
         name: "time-winzip.zip",
         files: vec![ZipTestFileEntry {
@@ -482,7 +484,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "time_go",
+    time_go,
     ZipTestCase {
         name: "time-go.zip",
         files: vec![ZipTestFileEntry {
@@ -499,7 +501,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "badbase",
+    badbase,
     ZipTestCase {
         name: "test-badbase.zip",
         comment: Some(b"This is a zipfile comment."),
@@ -528,7 +530,7 @@ zip_test_case!(
 );
 
 zip_test_case!(
-    "baddirsz",
+    baddirsz,
     ZipTestCase {
         name: "test-baddirsz.zip",
         comment: Some(b"This is a zipfile comment."),
