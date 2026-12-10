@@ -8,7 +8,7 @@ Outside of decompression, rawzip has tricks up its sleeve to turn performance up
 
 # Custom CRC Reading
 
-rawzip's built-in CRC implementation is no slouch, reaching 5 GB/s and claiming to be the fastest CRC implementation on Wasm. However, because rawzip has zero dependencies and no unsafe code, it is not privy to certain hardware intrinsics and will lose to libraries such as `crc32fast` on those platforms.
+rawzip's built-in CRC implementation is no slouch, reaching 10 GB/s+, thanks to the [Chorba](https://arxiv.org/abs/2412.16398) technique allowing LLVM to autovectorize. However, because rawzip has zero dependencies and no unsafe code, it is not privy to certain hardware intrinsics and will lose to libraries such as `crc32fast` on those platforms.
 
 The great news is that swapping CRC implementations is relatively painless in rawzip. We'll drop `verifying_reader` for a plain `reader`
 and still leverage the built-in entry integrity check with
