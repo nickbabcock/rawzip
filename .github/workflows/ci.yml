@@ -213,7 +213,7 @@ jobs:
         with:
           toolchain: stable
           targets: ${{ matrix.target }}
-      - name: Link the slice reader without panic paths
+      - name: Link the slice reader and CRC without panic paths
         working-directory: no-panic
         run: cargo build --release --target ${{ matrix.target }}
 
